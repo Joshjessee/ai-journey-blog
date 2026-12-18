@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  Clock,
+  ExternalLink,
+  Globe,
+  Newspaper,
+} from "lucide-react";
 import type { BlogPost } from "@/lib/blog";
 import { NeuralBackground } from "./NeuralBackground";
 import { HeroStats, type HeroStatsData } from "./HeroStats";
@@ -19,6 +26,20 @@ const TAGLINES = [
   "From restaurant tables to neural networks.",
   "Building, breaking, and writing it all down.",
   "Notes, experiments, and the occasional side quest.",
+];
+
+// My other places on the web, shown as buttons in the hero.
+const EXTERNAL_LINKS = [
+  {
+    href: "https://unalignedintelligence.substack.com/",
+    label: "Substack: Unaligned Intelligence",
+    Icon: Newspaper,
+  },
+  {
+    href: "https://www.lefttotheirowndevices.com/",
+    label: "Left to Their Own Devices",
+    Icon: Globe,
+  },
 ];
 
 function formatDate(dateString: string): string {
@@ -85,6 +106,21 @@ export function HomeContent({ posts, stats }: HomeContentProps) {
             and thinking. It&apos;s a place for me to practice and come up with new
             ideas to continue to learn and build.
           </p>
+          <div className="flex flex-wrap gap-3 mb-8">
+            {EXTERNAL_LINKS.map(({ href, label, Icon }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-primary-400 hover:text-primary-600 dark:hover:border-primary-500 dark:hover:text-primary-400 transition-colors"
+              >
+                <Icon className="w-4 h-4" />
+                {label}
+                <ExternalLink className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+              </a>
+            ))}
+          </div>
           <HeroStats stats={stats} />
         </div>
       </motion.section>
